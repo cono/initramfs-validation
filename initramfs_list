@@ -1,0 +1,90 @@
+# directory structure
+dir /proc       755 0 0
+dir /dev        755 0 0
+dir /sys        755 0 0
+dir /usr        755 0 0
+dir /bin        755 0 0
+dir /var        755 0 0
+dir /lib        755 0 0
+dir /lib64      755 0 0
+dir /sbin       755 0 0
+dir /etc        755 0 0
+dir /root       700 0 0
+dir /mnt        755 0 0
+dir /mnt/root   755 0 0
+
+#
+# devices
+#
+nod /dev/console        644 0 0 c 5     1
+nod /dev/null           660 0 0 c 1     3
+nod /dev/tty            660 0 0 c 5     0
+#nod /dev/sda            660 0 0 b 8     0
+#nod /dev/sda1           660 0 0 b 8     1
+#nod /dev/sdb            660 0 0 b 8     16
+#nod /dev/sdb1           660 0 0 b 8     17
+#nod /dev/sdb2           660 0 0 b 8     18
+#nod /dev/sdb3           660 0 0 b 8     19
+#nod /dev/sdb4           660 0 0 b 8     20
+nod /dev/btrfs-control  660 0 0 c 10    234
+nod /dev/nvme0          600 0 0 c 249   0
+nod /dev/nvme0n1        660 0 0 b 259   0
+nod /dev/nvme0n1p1      660 0 0 b 259   1
+nod /dev/nvme0n1p2      660 0 0 b 259   2
+nod /dev/nvme0n1p3      660 0 0 b 259   3
+nod /dev/nvme0n1p4      660 0 0 b 259   4
+
+# busybox
+file /bin/busybox                   /bin/busybox                        755 0 0
+
+#
+# fsck deps
+#
+file /sbin/fsck                     /sbin/fsck                          755 0 0
+file /sbin/findfs                   /sbin/findfs                        755 0 0
+file /lib64/libmount.so.1           /lib64/libmount.so.1                755 0 0
+file /lib64/libblkid.so.1           /lib64/libblkid.so.1                755 0 0
+file /lib64/libc.so.6               /lib64/libc.so.6                    755 0 0
+file /lib64/libuuid.so.1            /lib64/libuuid.so.1                 755 0 0
+file /lib64/ld-linux-x86-64.so.2    /lib64/ld-linux-x86-64.so.2         755 0 0
+file /lib64/librt.so.1              /lib64/librt.so.1                   755 0 0
+file /lib64/libpthread.so.0         /lib64/libpthread.so.0              755 0 0
+
+#
+#  fsck.ext3 and added deps
+#
+#file /sbin/fsck.ext3                /sbin/fsck.ext3                     755 0 0
+#file /lib64/libext2fs.so.2          /lib64/libext2fs.so.2               755 0 0
+#file /lib64/libcom_err.so.2         /lib64/libcom_err.so.2              755 0 0
+#file /lib64/libe2p.so.2             /lib64/libe2p.so.2                  755 0 0
+#file /lib64/libdl.so.2              /lib64/libdl.so.2                   755 0 0
+
+#
+# btrfs utils and added deps
+#
+file /sbin/fsck.btrfs               /sbin/fsck.btrfs                     755 0 0
+file /sbin/btrfs                    /sbin/btrfs.static                  755 0 0
+file /sbin/btrfsck                  /sbin/btrfsck.static                755 0 0
+file /sbin/btrfs-convert            /sbin/btrfs-convert.static          755 0 0
+file /sbin/btrfs-corrupt-block      /sbin/btrfs-corrupt-block.static    755 0 0
+file /sbin/btrfs-find-root          /sbin/btrfs-find-root.static        755 0 0
+file /sbin/btrfs-image              /sbin/btrfs-image.static            755 0 0
+file /sbin/btrfs-map-logical        /sbin/btrfs-map-logical.static      755 0 0
+file /sbin/btrfs-select-super       /sbin/btrfs-select-super.static     755 0 0
+file /sbin/btrfstune                /sbin/btrfstune.static              755 0 0
+file /sbin/mkfs.btrfs               /sbin/mkfs.btrfs                    755 0 0
+
+#
+# vfat
+#
+file /sbin/fsck.vfat                /usr/sbin/fsck.vfat                 755 0 0
+
+#
+#  init script
+#
+file /init                          /usr/src/initramfs/init             755 0 0
+
+#
+#  fstab
+#
+file /etc/fstab                     /etc/fstab                          644 0 0
